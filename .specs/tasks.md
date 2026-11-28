@@ -134,14 +134,14 @@
 
 ## Fase 5 — Interface CLI (`main.py`)
 
-- [ ] **T5.1 — Implementar `main.py` com todos os subcomandos**
+- [x] **T5.1 — Implementar `main.py` com todos os subcomandos**
   - **Escopo:** `encode`, `decode`, `validate`, `tokens`, `bootstrap` e `test` via `argparse`.
   - **Requisitos para completar:**
     - Simulação prévia de todos os comandos, flags (`-d`, `-a`, `-t`, `-f`, `-r`, `-i`, `-o`, `-x`, `--payload-file`, `--standalone`, `--domain`) e leitura via argumento ou `stdin` aprovada.
     - `main.py` apenas orquestra argumentos, chama módulos de domínio e formata saída (sem duplicar regras de protocolo).
     - `python main.py test` executa toda a suíte `unittest` em `tests/`.
 
-- [ ] **T5.2 — Validar exit codes, `stdout`/`stderr` e testes de regressão da CLI**
+- [x] **T5.2 — Validar exit codes, `stdout`/`stderr` e testes de regressão da CLI**
   - **Escopo:** padronização de códigos de saída (`0` sucesso, `1` erro de validação/domínio/arquivo/teste, `2` erro de argumento CLI) e separação limpa entre `stdout` e `stderr`.
   - **Requisitos para completar:**
     - Simulação prévia de cenários de sucesso e falha em cada subcomando aprovada.
