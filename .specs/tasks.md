@@ -77,28 +77,28 @@
 
 ## Fase 3 — Codificador e Decodificador (`encoder.py` e `decoder.py`)
 
-- [ ] **T3.1 — Implementar `encoder.py`**
+- [x] **T3.1 — Implementar `encoder.py`**
   - **Escopo:** `encode_request()`, `encode_standalone()` (`P1;DICT[...];REQ[...]`) e `read_payload_file()`.
   - **Requisitos para completar:**
     - Simulação prévia cobrindo uso geral sem domínio, uso com literais `"..."`, uso com domínio plugável, `--standalone` (com códigos, misto e 100% literal) e anexo de `--payload-file` aprovada.
     - Modo `--standalone` embute em `DICT[...]` **somente** códigos de dicionário utilizados (nunca literais nem códigos não usados) e gera `P1;REQ[...]` quando não há códigos de dicionário.
     - `read_payload_file()` lê em UTF-8 com `newline=""` preservando qualquer conteúdo integralmente e falha com erro claro se o arquivo não existir.
 
-- [ ] **T3.2 — Criar suíte de testes de regressão `tests/test_encoder.py`**
+- [x] **T3.2 — Criar suíte de testes de regressão `tests/test_encoder.py`**
   - **Escopo:** testes automatizados para `encoder.py`.
   - **Requisitos para completar:**
     - Simulação prévia dos casos de teste aprovada.
     - Cobertura para: codificação geral, literais `"..."`, domínio plugável, `--standalone` sem códigos excedentes e caso 100% literal, anexo de payload via arquivo temporário e erros esperados.
     - Suíte completa (`python -m unittest discover -s tests -v`) passando 100% sem regressões em `test_protocol.py`.
 
-- [ ] **T3.3 — Implementar `decoder.py`**
+- [x] **T3.3 — Implementar `decoder.py`**
   - **Escopo:** `decode_request()`, `decode_response()` e `decode_message()`.
   - **Requisitos para completar:**
     - Simulação prévia verificando expansão de instruções de propósito geral (sem domínio), instruções com literais `"..."`, instruções com domínio plugável (`D:g`), respostas `ok`/`err`/`ask` e mensagens com `---PAYLOAD---` aprovada.
     - Expansão 100% determinística, sem rótulos vazios, removendo aspas delimitadoras de literais e preservando payload intacto.
     - Mensagens inválidas falham antes da expansão.
 
-- [ ] **T3.4 — Criar suíte de testes de regressão `tests/test_decoder.py`**
+- [x] **T3.4 — Criar suíte de testes de regressão `tests/test_decoder.py`**
   - **Escopo:** testes automatizados para `decoder.py` e ida e volta com `encoder.py`.
   - **Requisitos para completar:**
     - Simulação prévia dos casos de teste aprovada.
