@@ -33,6 +33,9 @@ Se houver conflito entre código e especificação, corrija ou alinhe ambos expl
 5. **Isolamento integral do payload:** tudo que vier após a linha delimitadora `---PAYLOAD---` deve ser preservado **byte a byte** (sem alterar indentação, espaços finais, quebras de linha internas ou conteúdo de código).
 6. **Fail-fast em códigos desconhecidos:** ações, focos, restrições, saídas, domínios ou alvos não reconhecidos nos dicionários carregados devem gerar erro claro e explícito (sem adivinhação ou fallback silencioso).
 7. **Critério objetivo de economia de tokens:** a compactação só deve ser recomendada quando a economia for **>= 15%** **e** **>= 5 tokens** em relação à instrução expandida.
+8. **Execução sempre por etapas (dividir para conquistar):** quebre qualquer tarefa em etapas pequenas, incrementais e independentemente verificáveis antes de implementar.
+9. **Simulação prévia obrigatória antes do código:** antes de escrever qualquer código, crie e teste uma **simulação** do que será escrito (entradas, saídas, fluxos, casos de borda e falhas). **Só escreva código e rode os testes automatizados se a simulação passar.**
+10. **Testes de regressão automatizados:** toda funcionalidade ou correção deve ser protegida por testes de regressão automatizados executados integralmente a cada etapa.
 
 ---
 
@@ -81,9 +84,9 @@ ai-compact/
 
 ---
 
-## 5. Testes e Verificação
+## 5. Testes de Regressão Automatizados e Verificação
 
-Sempre execute os testes após alterar código ou dicionários:
+Use **testes de regressão automatizados** (`unittest`) em todas as etapas. Sempre execute a suíte completa após alterar código ou dicionários para garantir que nenhuma mudança quebre comportamentos já validados:
 
 ```bash
 python main.py test
@@ -91,7 +94,7 @@ python main.py test
 python -m unittest discover -s tests -v
 ```
 
-Todo módulo novo ou alterado deve manter cobertura para:
+Todo módulo novo, alterado ou correção de bug deve adicionar testes de regressão correspondentes e manter cobertura para:
 - Ida e volta (*round-trip*) `encode -> decode` e `parse -> serialize`.
 - Rejeição de ordem canônica incorreta, versão inválida e campos obrigatórios ausentes.
 - Fail-fast em códigos desconhecidos (base e domínio).
@@ -101,10 +104,11 @@ Todo módulo novo ou alterado deve manter cobertura para:
 
 ---
 
-## 6. Fluxo de Trabalho do Agente
+## 6. Fluxo de Trabalho do Agente (Obrigatório)
 
-1. Leia `.specs/tasks.md` para identificar a próxima tarefa pendente.
-2. Implemente o menor conjunto coerente de alterações respeitando `.specs/design.md`.
-3. Escreva ou atualize os testes unitários correspondentes em `tests/`.
-4. Execute `python -m unittest discover -s tests -v` e os comandos de fumaça do `README.md`.
-5. Marque as tarefas concluídas em `.specs/tasks.md` somente após validação bem-sucedida.
+1. **Dividir para conquistar (sempre por etapas):** leia `.specs/tasks.md` e selecione uma única etapa pequena e coesa por vez. Nunca tente implementar múltiplas fases de uma só vez.
+2. **Criar e testar a simulação antes de escrever código:** antes de criar ou editar código de produção, faça uma **simulação** detalhada do que será escrito (contratos, fluxo de execução, exemplos reais de entrada/saída, casos de borda e cenários de erro) e valide-a contra `.specs/requirements.md` e `.specs/design.md`.
+3. **Gate de simulação:** **só escreva código e execute os testes se a simulação passar** sem falhas ou desvios da especificação. Se algum cenário falhar na simulação, corrija o desenho e simule novamente antes de codificar.
+4. **Implementar a etapa + testes de regressão automatizados:** escreva o menor conjunto coerente de código para a etapa aprovada na simulação e adicione os testes unitários e de regressão automatizados correspondentes em `tests/`.
+5. **Executar a regressão completa:** rode `python -m unittest discover -s tests -v` e os comandos de fumaça aplicáveis do `README.md`.
+6. **Concluir a etapa:** marque a tarefa concluída em `.specs/tasks.md` somente após todos os testes de regressão passarem, e então avance para a próxima etapa.
