@@ -109,21 +109,21 @@
 
 ## Fase 4 — Avaliador de Tokens (`tokenizer.py`)
 
-- [ ] **T4.1 — Implementar contagem de tokens em `tokenizer.py`**
+- [x] **T4.1 — Implementar contagem de tokens em `tokenizer.py`**
   - **Escopo:** `count_tokens()` com suporte opcional a `tiktoken` e estimador offline calibrado e determinístico.
   - **Requisitos para completar:**
     - Simulação prévia do comportamento com `tiktoken` presente e ausente (fallback offline) em textos gerais e comandos `@1` aprovada.
     - Funciona 100% offline sem `tiktoken` instalado; quando `tiktoken` estiver disponível, utiliza-o automaticamente e informa o backend no resultado.
     - Saída determinística para a mesma entrada.
 
-- [ ] **T4.2 — Implementar `evaluate_compact_message()` e regra de recomendação em `tokenizer.py`**
+- [x] **T4.2 — Implementar `evaluate_compact_message()` e regra de recomendação em `tokenizer.py`**
   - **Escopo:** cálculo de `TokenReport`, economia absoluta/percentual, regra `>= 15%` e `>= 5` tokens e formatação de relatório/alerta.
   - **Requisitos para completar:**
     - Simulação prévia cobrindo fronteiras exatas (`15.0%` e `5` tokens, `14.9%` e `5` tokens, `20%` e `4` tokens), divisão por zero segura, mensagens com literais e mensagens com `---PAYLOAD---` aprovada.
     - Comparação feita sobre o cabeçalho compactado vs cabeçalho expandido pelo `decoder.py` (sem distorção por payload inalterado).
     - Emite recomendação positiva apenas quando ambas as condições são satisfeitas; caso contrário gera alerta orientando uso de português direto.
 
-- [ ] **T4.3 — Criar suíte de testes de regressão `tests/test_tokenizer.py`**
+- [x] **T4.3 — Criar suíte de testes de regressão `tests/test_tokenizer.py`**
   - **Escopo:** testes automatizados para `tokenizer.py`.
   - **Requisitos para completar:**
     - Simulação prévia dos cenários (incluindo mock de `tiktoken` e fallback offline) aprovada.
