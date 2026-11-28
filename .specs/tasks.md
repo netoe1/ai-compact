@@ -38,35 +38,35 @@
 
 ## Fase 2 — Núcleo do Protocolo (`protocol.py`)
 
-- [ ] **T2.1 — Implementar exceções e modelos de dados em `protocol.py`**
+- [x] **T2.1 — Implementar exceções e modelos de dados em `protocol.py`**
   - **Escopo:** `CompactError`, `ProtocolSyntaxError`, `CanonicalOrderError`, `UnknownCodeError`, `DictionaryError` e dataclasses congeladas (`ValueToken`, `RequestMessage`, `ResponseMessage`, `DomainDictionary`, `DictionaryRegistry`).
   - **Requisitos para completar:**
     - Simulação prévia das assinaturas, distinção `code` vs `quoted_literal` (`is_literal`), tipos Python 3.10+ e imutabilidade (`frozen=True`) aprovada.
     - Apenas biblioteca padrão do Python utilizada; nenhum vocabulário hardcoded; nenhuma impressão em terminal ou leitura de `sys.argv`.
     - Importável e validável sem erros.
 
-- [ ] **T2.2 — Implementar `load_dictionaries()` e resolução hierárquica em `protocol.py`**
+- [x] **T2.2 — Implementar `load_dictionaries()` e resolução hierárquica em `protocol.py`**
   - **Escopo:** carregamento de `dictionaries/base.json`, descoberta automática de `dictionaries/*.json` e resolução `domínio -> base` para `A`, `F`, `R`, `O` e `targets` para `T`.
   - **Requisitos para completar:**
     - Simulação prévia cobrindo carregamento normal, extensão de `A/F/R/O` por domínio, arquivo ausente, JSON inválido, campos obrigatórios faltando e código de domínio duplicado aprovada.
     - `load_dictionaries()` lê UTF-8 e levanta `DictionaryError` em qualquer inconsistência (fail-fast).
     - Qualquer novo `dictionaries/<area>.json` funciona automaticamente sem alterar código Python.
 
-- [ ] **T2.3 — Implementar `split_payload()` e `split_unquoted()` em `protocol.py`**
+- [x] **T2.3 — Implementar `split_payload()` e `split_unquoted()` em `protocol.py`**
   - **Escopo:** separação de `---PAYLOAD---` e tokenização de campos/listas consciente de aspas duplas (`"..."`) com escapes `\"` e `\\`.
   - **Requisitos para completar:**
     - Simulação prévia cobrindo payload com `\n`/`\r\n`/vazio/pipes/texto `---PAYLOAD---` repetido, cabeçalho multilinha inválido, literais contendo `|` e `,`, escapes `\"` e `\\`, e aspas não fechadas aprovada.
     - Conteúdo após a primeira linha `---PAYLOAD---` preservado **byte a byte**.
     - Aspas não fechadas ou cabeçalho malformado levantam `ProtocolSyntaxError`.
 
-- [ ] **T2.4 — Implementar `parse_message()`, `validate_message()`, `serialize_request()` e `serialize_response()` em `protocol.py`**
+- [x] **T2.4 — Implementar `parse_message()`, `validate_message()`, `serialize_request()` e `serialize_response()` em `protocol.py`**
   - **Escopo:** parsing, validação estrita e serialização canônica de requisições e respostas `@1` (suportando códigos de dicionário, literais `"..."` e alvos livres sem domínio).
   - **Requisitos para completar:**
     - Simulação prévia cobrindo mensagens gerais (sem domínio), mensagens com literais `"..."`, mensagens com domínio plugável, ordem canônica violada, versão != `@1`, `A`/`S` ausentes, mistura de chaves requisição/resposta, listas com vazios/duplicatas e códigos não-citados desconhecidos aprovada.
     - Rejeição fail-fast com a exceção específica correta (`ProtocolSyntaxError`, `CanonicalOrderError`, `UnknownCodeError`).
     - Serialização sempre produz ordem canônica estrita, omite campos vazios, preserva aspas/escapes de literais e mantém `---PAYLOAD---` intacto.
 
-- [ ] **T2.5 — Criar suíte de testes de regressão `tests/test_protocol.py`**
+- [x] **T2.5 — Criar suíte de testes de regressão `tests/test_protocol.py`**
   - **Escopo:** testes automatizados cobrindo todo o contrato de `protocol.py`.
   - **Requisitos para completar:**
     - Simulação prévia dos cenários de teste (propósito geral, domínios plugáveis, literais `"..."`, casos de erro e borda) aprovada.
