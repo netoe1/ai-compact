@@ -152,19 +152,19 @@
 
 ## Fase 6 — Validação End-to-End da v0.1
 
-- [ ] **T6.1 — Executar regressão completa sem dependências externas**
+- [x] **T6.1 — Executar regressão completa sem dependências externas**
   - **Escopo:** validar `python main.py test` e `python -m unittest discover -s tests -v`.
   - **Requisitos para completar:**
     - Verificação do ambiente confirmando execução com Python 3.10+ sem exigir pacotes externos.
     - 100% dos testes passando com exit code `0` em ambos os comandos.
 
-- [ ] **T6.2 — Executar todos os comandos de exemplo do `README.md`**
+- [x] **T6.2 — Executar todos os comandos de exemplo do `README.md`**
   - **Escopo:** smoke test end-to-end com exemplos de propósito geral (sem domínio e com literais) e com domínio plugável (`--domain g`), cobrindo `encode`, `--payload-file`, `--standalone`, `decode`, `validate`, `tokens` e `bootstrap`.
   - **Requisitos para completar:**
     - Simulação prévia da saída esperada de cada comando do `README.md` comparada com a execução real.
     - Todas as saídas conferem com o `README.md`, `.specs/requirements.md` e `.specs/design.md`.
 
-- [ ] **T6.3 — Atualizar o Roadmap no `README.md`**
+- [x] **T6.3 — Atualizar o Roadmap no `README.md`**
   - **Escopo:** marcar o item `v0.1 (MVP)` como concluído no `README.md`.
   - **Requisitos para completar:**
     - Todas as tasks anteriores (`T1.1` até `T6.2`) marcadas como `[x]`.

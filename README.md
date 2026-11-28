@@ -234,6 +234,6 @@ python -m unittest discover -s tests -v
 ## Roadmap
 
 - [X] Especificação da gramática geral `@1` e regras de validação
-- [ ] **v0.1 (MVP):** Dicionário base universal + domínios plugáveis, parser/validador, `encode`, `decode`, `tokens`, `bootstrap` e testes de regressão
+- [X] **v0.1 (MVP):** Dicionário base universal + domínios plugáveis, parser/validador, `encode`, `decode`, `tokens`, `bootstrap` e testes de regressão
 - [ ] **v0.2:** Suporte a múltiplos domínios combinados (ex.: `D:g+fin`) e histórico local de auditoria
 - [ ] **v0.3:** Interface web local leve com contador de tokens em tempo real e cópia rápida
