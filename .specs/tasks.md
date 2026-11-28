@@ -14,21 +14,21 @@
 
 ## Fase 1 — Dicionários Plugáveis e Template de Bootstrap
 
-- [ ] **T1.1 — Criar `dictionaries/base.json` (vocabulário universal de propósito geral)**
+- [x] **T1.1 — Criar `dictionaries/base.json` (vocabulário universal de propósito geral)**
   - **Escopo:** vocabulário global com `version`, `actions` (`A`), `focuses` (`F`), `restrictions` (`R`) e `outputs` (`O`) aplicáveis a qualquer área.
   - **Requisitos para completar:**
     - Simulação prévia validando todas as chaves e descrições contra `.specs/requirements.md` e `.specs/design.md` aprovada.
     - JSON válido em UTF-8 contendo os 12 códigos de `A`, 9 de `F`, 6 de `R` e 8 de `O`, sem chaves duplicadas ou valores vazios.
     - Carregamento validado localmente com `json.loads` sem erros.
 
-- [ ] **T1.2 — Criar `dictionaries/governanca.json` (exemplo de domínio plugável)**
+- [x] **T1.2 — Criar `dictionaries/governanca.json` (exemplo de domínio plugável)**
   - **Escopo:** vocabulário de exemplo para o domínio `g` (`Governança`) com `targets` (`T`) e extensões opcionais de domínio (`actions`, `focuses`, `restrictions`, `outputs`).
   - **Requisitos para completar:**
     - Simulação prévia validando o esquema extensível (`code`, `name`, `targets`, `actions`, `focuses`, `restrictions`, `outputs`) e ausência de conflitos indesejados aprovada.
     - JSON válido em UTF-8 com todos os 12 alvos e extensões definidos em `.specs/design.md`.
     - Carregamento validado localmente com `json.loads` sem erros.
 
-- [ ] **T1.3 — Criar `prompts/bootstrap.txt` (template de propósito geral)**
+- [x] **T1.3 — Criar `prompts/bootstrap.txt` (template de propósito geral)**
   - **Escopo:** template de inicialização de sessão para LLMs explicando a gramática geral `@1` (códigos + literais `"..."`), protocolo de resposta (`S`, `C`, `M`, `W`), preservação integral de `---PAYLOAD---` e marcadores `{{BASE_DICTIONARY}}` e `{{DOMAIN_SECTION}}`.
   - **Requisitos para completar:**
     - Simulação prévia da renderização sem domínio (uso geral) e com `--domain g` aprovada.

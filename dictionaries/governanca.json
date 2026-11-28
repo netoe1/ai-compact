@@ -1,0 +1,36 @@
+{
+  "code": "g",
+  "name": "Governança",
+  "targets": {
+    "gt": "Gantt",
+    "v3": "Visão 360",
+    "kb": "Kanban",
+    "hm": "Home",
+    "sb": "Sidebar",
+    "pj": "Projetos",
+    "et": "Entregas",
+    "at": "Atividades",
+    "sv": "Services",
+    "mp": "Mappers",
+    "tp": "Types",
+    "api": "API"
+  },
+  "actions": {
+    "rf": "refatorar",
+    "i": "implementar",
+    "ts": "testar",
+    "s": "especificar"
+  },
+  "focuses": {
+    "ar": "arquitetura",
+    "rs": "responsividade",
+    "ux": "experiência do usuário",
+    "in": "integração"
+  },
+  "restrictions": {
+    "nb": "não quebrar comportamento",
+    "nm": "não mudar visual",
+    "bt": "manter compatibilidade com o beta"
+  },
+  "outputs": {}
+}

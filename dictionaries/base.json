@@ -1,0 +1,46 @@
+{
+  "version": "1",
+  "actions": {
+    "a": "analisar",
+    "c": "corrigir",
+    "g": "gerar",
+    "r": "resumir",
+    "w": "reescrever",
+    "e": "explicar",
+    "p": "planejar",
+    "t": "traduzir",
+    "v": "validar",
+    "d": "documentar",
+    "cp": "comparar",
+    "ex": "extrair"
+  },
+  "focuses": {
+    "cl": "clareza",
+    "pr": "precisão",
+    "cn": "concisão",
+    "es": "estrutura",
+    "pf": "eficiência",
+    "sc": "segurança",
+    "ac": "acessibilidade",
+    "cr": "criatividade",
+    "tc": "rigor técnico"
+  },
+  "restrictions": {
+    "nf": "não inventar fatos",
+    "ns": "não alterar sentido original",
+    "mi": "realizar a menor alteração possível",
+    "st": "manter tom formal",
+    "sp": "usar linguagem simples",
+    "ne": "não adicionar elementos externos"
+  },
+  "outputs": {
+    "raw": "retornar somente o resultado",
+    "full": "retornar resposta completa",
+    "list": "retornar em lista de tópicos",
+    "tbl": "retornar em tabela",
+    "json": "retornar em JSON",
+    "diff": "retornar somente as alterações",
+    "step": "retornar passo a passo",
+    "code": "retornar somente o código"
+  }
+}
